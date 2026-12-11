@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anystring: strum anything</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="intro">
+        <h1>Anystring</h1>
+        <p class="tag">Strum anything with your webcam. Nothing to install.</p>
+        <ol>
+          <li>Allow the camera when your browser asks. Video never leaves this page.</li>
+          <li>Hold your hand up and sweep your index finger across the six strings.</li>
+          <li>Press <kbd>1</kbd>&ndash;<kbd>4</kbd> (or tap a chord) for C, G, Am, F.</li>
+        </ol>
+        <button id="start" type="button">Start playing</button>
+        <p id="status" role="status"></p>
+      </section>
+      <section id="stage" hidden>
+        <canvas id="view"></canvas>
+        <div id="chords" role="group" aria-label="Chord"></div>
+        <pre id="hud" aria-live="off"></pre>
+        <label class="probe"><input id="probe" type="checkbox" /> Latency probe beep (<kbd>p</kbd>)</label>
+      </section>
+      <video id="cam" playsinline muted hidden></video>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
